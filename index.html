@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#4c1d95" />
+  <title>SPESIFIKASI TEKNIS E-PURCHASING - Setda Kabupaten Barito Kuala</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            doc: ['Calibri', 'Carlito', '"Liberation Sans"', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+              950: '#2e1065',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts: Inter untuk UI & Calibri/Carlito untuk Dokumen Resmi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <!-- html2canvas & jsPDF untuk Export PDF langsung -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Tema Warna Ungu Utama (Anti-Pudar / Fallback Kuat) */
+    :root {
+      --purple-50: #f5f3ff;
+      --purple-100: #ede9fe;
+      --purple-200: #ddd6fe;
+      --purple-300: #c4b5fd;
+      --purple-500: #8b5cf6;
+      --purple-600: #7c3aed;
+      --purple-700: #6d28d9;
+      --purple-800: #5b21b6;
+      --purple-900: #4c1d95;
+      --purple-950: #2e1065;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 55%, #f3e8ff 100%) !important;
+      color: #2e1065;
+      -webkit-tap-highlight-color: rgba(124, 58, 237, 0.18);
+    }
+
+    .purple-header {
+      background: linear-gradient(90deg, #2e1065 0%, #4c1d95 48%, #6d28d9 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 10px 25px -5px rgba(46, 16, 101, 0.35);
+    }
+
+    .purple-btn-primary {
+      background: linear-gradient(135deg, #7c3aed 0%, #a21caf 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 20px -4px rgba(124, 58, 237, 0.55);
+    }
+
+    .purple-btn-primary:hover {
+      background: linear-gradient(135deg, #8b5cf6 0%, #c026d3 100%) !important;
+    }
+
+    .purple-badge-num {
+      background: linear-gradient(135deg, #6d28d9 0%, #7e22ce 100%) !important;
+      color: #ffffff !important;
+    }
+
+    .purple-card {
+      background-color: rgba(255, 255, 255, 0.92) !important;
+      border-color: #ddd6fe !important;
+      box-shadow: 0 4px 16px -6px rgba(76, 29, 149, 0.12);
+    }
+
+    .purple-preview-bg {
+      background: radial-gradient(circle at top, #ede9fe 0%, #ddd6fe 100%) !important;
+    }
+
+    /* Custom Scrollbar elegan bertema Ungu */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #ede9fe;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #a78bfa;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7c3aed;
+    }
+
+    /* Wrapper Skala Otomatis Kertas A4 di Pratinjau */
+    .preview-scale-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      transition: transform 0.14s ease-out;
+      will-change: transform;
+    }
+
+    /* Styling Khusus Lembar Kertas A4 Resmi (210mm x 297mm) */
+    .a4-sheet {
+      width: 210mm;
+      height: 297mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      background: #ffffff;
+      color: #000000;
+      font-family: var(--doc-font-family, Calibri, Carlito, "Liberation Sans", Arial, sans-serif);
+      font-size: var(--doc-font-size, 11pt);
+      line-height: 1.42;
+      padding: 15mm 18mm 18mm 18mm;
+      box-shadow: 0 20px 45px -12px rgba(46, 16, 101, 0.28);
+      box-sizing: border-box;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Pemisah Halaman Eksplisit untuk Print */
+    .page-break-after {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    /* Garis Kop Surat Ganda Khas Dinas */
+    .kop-divider {
+      border-top: 2.5px solid #000000;
+      border-bottom: 1px solid #000000;
+      height: 5px;
+      margin-top: 6px;
+      margin-bottom: 14px;
+    }
+
+    /* Tabel Dokumen Resmi */
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5pt;
+    }
+    .doc-table th,
+    .doc-table td {
+      border: 1px solid #000000;
+      padding: 8px 11px;
+      vertical-align: top;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+    .doc-table th {
+      font-weight: bold;
+      text-align: center;
+      background-color: #f8fafc;
+      padding: 9px 11px;
+    }
+
+    /* Anti-Terpotong di Tengah Baris / Tanda Tangan */
+    tr,
+    .no-break {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    /* Highlight Kuning untuk Bagian yang Diedit Otomatis */
+    .editable-highlight {
+      transition: background-color 0.2s ease;
+    }
+    .preview-highlight-active .editable-highlight {
+      background-color: rgba(250, 204, 21, 0.35);
+      border-radius: 2px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    /* Aturan Cetak Browser (Ctrl+P) */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-container {
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        display: block !important;
+      }
+      .preview-scale-outer {
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .preview-scale-stage {
+        transform: none !important;
+        gap: 0 !important;
+      }
+      .a4-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        max-height: 297mm !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+      }
+      .editable-highlight {
+        background-color: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-brand-50 text-slate-800 font-sans antialiased selection:bg-brand-200 selection:text-brand-900">
+
+  <!-- Toast Notification (Pengganti alert) -->
+  <div id="toast" class="no-print fixed bottom-20 lg:bottom-5 right-4 sm:right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-[90vw]">
+    <div class="bg-brand-900 text-white px-4 py-3 rounded-xl shadow-xl border border-brand-700 flex items-center gap-3 text-xs sm:text-sm font-medium">
+      <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+      <span id="toast-message">Dokumen berhasil diperbarui!</span>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Reset (Pengganti confirm) -->
+  <div id="reset-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-brand-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-brand-100">
+      <div class="flex items-center gap-3 text-brand-900 mb-3">
+        <div class="p-2.5 bg-amber-100 text-amber-600 rounded-xl">
+          <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-lg font-bold">Reset ke Data Awal?</h3>
+      </div>
+      <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+        Semua perubahan yang Anda ketik akan dikembalikan ke data bawaan dokumen resmi Barito Kuala. Tindakan ini tidak dapat dibatalkan.
+      </p>
+      <div class="flex justify-end gap-2.5">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          Batal
+        </button>
+        <button type="button" onclick="confirmResetDefault()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-700 hover:bg-brand-800 text-white shadow-md shadow-brand-200 transition">
+          Ya, Reset Data
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP NAVBAR -->
+  <header class="purple-header no-print sticky top-0 z-40 bg-gradient-to-r from-brand-950 via-brand-900 to-brand-800 text-white shadow-lg border-b border-brand-700/50">
+    <div class="max-w-[1680px] mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand / Judul Aplikasi -->
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shadow-inner shrink-0">
+          <i data-lucide="file-spreadsheet" class="w-5 h-5 text-purple-200"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-sm sm:text-lg tracking-tight leading-tight text-white truncate">SPESIFIKASI TEKNIS E-PURCHASING</h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white/15 text-purple-100 border border-white/25 shrink-0">
+              Setda Barito Kuala
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-purple-200 truncate">Otomatisasi Dokumen Persiapan Pengadaan & Export PDF</p>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Utama -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Toggle Highlight Kuning di Preview -->
+        <button type="button" id="btn-toggle-highlight" onclick="toggleHighlight()" title="Tandai bagian yang diedit otomatis dengan warna kuning di pratinjau"
+          class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-300 text-purple-950 hover:bg-amber-200 border border-amber-200 shadow-sm flex items-center gap-1.5 transition">
+          <i data-lucide="highlighter" class="w-4 h-4 text-purple-950"></i>
+          <span class="hidden xl:inline">Tanda Kuning:</span>
+          <span id="highlight-status" class="font-extrabold">ON</span>
+        </button>
+
+        <button type="button" onclick="openResetModal()" title="Reset ke data awal"
+          class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/15 hover:bg-white/25 text-white border border-white/20 flex items-center gap-1.5 transition">
+          <i data-lucide="rotate-ccw" class="w-4 h-4 text-white"></i>
+          <span class="hidden sm:inline">Reset Default</span>
+        </button>
+
+        <button type="button" id="btn-export-pdf" onclick="exportToPDF()"
+          class="purple-btn-primary px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white border border-white/30 flex items-center gap-1.5 sm:gap-2 transition transform active:scale-95">
+          <i data-lucide="file-down" class="w-4 h-4 text-white"></i>
+          <span>Export PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Tab Switcher -->
+    <div class="lg:hidden grid grid-cols-2 border-t border-purple-700 bg-purple-950/75 text-xs font-semibold">
+      <button type="button" id="tab-btn-form" onclick="switchMobileTab('form')" class="py-2.5 px-2 flex items-center justify-center gap-2 bg-brand-700 text-white border-b-2 border-amber-300">
+        <i data-lucide="edit-3" class="w-4 h-4"></i>
+        <span>1. Form Edit Otomatis</span>
+      </button>
+      <button type="button" id="tab-btn-preview" onclick="switchMobileTab('preview')" class="py-2.5 px-2 flex items-center justify-center gap-2 text-brand-200 hover:text-white">
+        <i data-lucide="eye" class="w-4 h-4"></i>
+        <span>2. Pratinjau A4 & PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE: RESPONSIVE SPLIT SCREEN (HP / TABLET / LAPTOP / PC) -->
+  <main id="workspace-main" class="max-w-[1680px] mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-68px)] pb-16 lg:pb-0">
+
+    <!-- PANEL KIRI: FORM EDITOR DINAMIS -->
+    <section id="panel-form" class="no-print w-full lg:col-span-5 xl:col-span-5 bg-white/75 backdrop-blur-sm border-r border-purple-200 lg:h-[calc(100vh-68px)] lg:overflow-y-auto p-3.5 sm:p-5 lg:p-6 space-y-5">
+
+      <!-- Banner Info -->
+      <div class="bg-gradient-to-r from-purple-100 via-violet-50 to-fuchsia-50 border border-purple-200 rounded-2xl p-3.5 sm:p-4 flex items-start gap-3">
+        <div class="purple-badge-num p-2 text-white rounded-xl shrink-0 mt-0.5 shadow-sm">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </div>
+        <div class="text-xs sm:text-sm text-purple-950">
+          <p class="font-bold">Mode Edit Otomatis Aktif (2 Halaman A4)</p>
+          <p class="text-purple-800 mt-0.5 leading-relaxed">
+            Bisa dibuka di HP, laptop, maupun PC. Ubah data di bawah ini dan pratinjau dokumen 2 halaman A4 otomatis menyesuaikan tanpa terpotong.
+          </p>
+        </div>
+      </div>
+
+      <!-- 0. PENGATURAN LOGO KOP SURAT -->
+      <div class="purple-card border rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="purple-badge-num w-8 h-8 rounded-lg text-white flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-xs sm:text-sm font-bold text-purple-950">Logo Kop Surat (Selidah Batola)</h3>
+            <p id="logo-status-text" class="text-[11px] text-purple-700">Menggunakan Vektor Resmi Logo Selidah</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="cursor-pointer px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-purple-100 text-purple-900 border border-purple-300 shadow-sm flex items-center gap-1.5 transition">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>Upload Logo</span>
+            <input type="file" id="logo-upload-input" accept="image/png, image/jpeg, image/webp" class="hidden" onchange="handleLogoUpload(event)" />
+          </label>
+          <button type="button" id="btn-reset-logo" onclick="resetCustomLogo()" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition" title="Kembali ke Logo Selidah Bawaan">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. INFORMASI PAKET & KEGIATAN -->
+      <div class="purple-card border rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center gap-2.5 border-b border-purple-200 pb-3">
+          <span class="purple-badge-num w-7 h-7 rounded-lg text-white text-xs font-bold flex items-center justify-center">1</span>
+          <h2 class="font-bold text-purple-950 text-sm sm:text-base">Informasi Paket & Kegiatan</h2>
+        </div>
+
+        <div class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-purple-900 mb-1">Program</label>
+            <input type="text" data-field="program" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-purple-900 mb-1">Kegiatan</label>
+            <textarea rows="2" data-field="kegiatan" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-purple-900 mb-1">Kode RUP</label>
+              <input type="text" data-field="kodeRup" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm font-mono font-semibold text-purple-900 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-purple-900 mb-1">Lokasi</label>
+              <input type="text" data-field="lokasi" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-purple-900 mb-1">Nama Paket Pengadaan</label>
+            <input type="text" data-field="namaPaket" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm font-medium focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-purple-900 mb-1">Perihal / Uraian Pengadaan</label>
+            <textarea rows="3" data-field="perihal" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. BAGIAN A: SPESIFIKASI TEKNIS -->
+      <div class="purple-card border rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center gap-2.5 border-b border-purple-200 pb-3">
+          <span class="purple-badge-num w-7 h-7 rounded-lg text-white text-xs font-bold flex items-center justify-center">2</span>
+          <h2 class="font-bold text-purple-950 text-sm sm:text-base">A. Spesifikasi Teknis</h2>
+        </div>
+
+        <div class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-purple-900 mb-1">1. Mutu / Kualitas</label>
+            <input type="text" data-field="mutu" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition" />
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+              <label class="block text-xs font-semibold text-purple-900">2. Jumlah / Kuantitas</label>
+              <button type="button" onclick="syncKuantitasFromTable()" class="text-[11px] font-semibold text-purple-800 hover:text-purple-950 bg-purple-100 hover:bg-purple-200 px-2 py-0.5 rounded-md transition flex items-center gap-1">
+                <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                Hitung dari Tabel Harga
+              </button>
+            </div>
+            <input type="text" data-field="kuantitas" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-purple-900 mb-1">3. Tempat</label>
+              <input type="text" data-field="tempat" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-purple-900 mb-1">4. Waktu Pelaksanaan</label>
+              <input type="text" data-field="waktu" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-purple-900 mb-1">5. Tingkat Layanan</label>
+            <textarea rows="4" data-field="tingkatLayanan" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition"></textarea>
+          </div>
+
+          <div class="pt-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label class="block text-xs font-semibold text-purple-900">Keterangan Spesifikasi (Kolom Kanan Tabel A)</label>
+              <button type="button" onclick="autoGenerateKeteranganSmart()"
+                class="purple-btn-primary text-[11px] font-bold text-white px-2.5 py-1.5 rounded-lg shadow-sm transition flex items-center gap-1.5">
+                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                <span>Auto-Generate Sesuai Paket</span>
+              </button>
+            </div>
+
+            <!-- Preset Kategori Cepat -->
+            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+              <span class="text-[10px] font-semibold text-purple-800">Preset Cepat:</span>
+              <button type="button" onclick="applyKategoriPreset('mamin')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-purple-100 hover:bg-purple-200 text-purple-900 transition">🍱 Makan Minum</button>
+              <button type="button" onclick="applyKategoriPreset('atk')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-purple-100 hover:bg-purple-200 text-purple-900 transition">📎 ATK</button>
+              <button type="button" onclick="applyKategoriPreset('tinta')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-purple-100 hover:bg-purple-200 text-purple-900 transition">🖋️ Tinta</button>
+              <button type="button" onclick="applyKategoriPreset('it')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-purple-100 hover:bg-purple-200 text-purple-900 transition">💻 Komputer/IT</button>
+              <button type="button" onclick="applyKategoriPreset('cetak')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-purple-100 hover:bg-purple-200 text-purple-900 transition">🖨️ Cetak/Spanduk</button>
+              <button type="button" onclick="applyKategoriPreset('barang')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-purple-100 hover:bg-purple-200 text-purple-900 transition">📦 Barang Umum</button>
+            </div>
+
+            <textarea rows="6" data-field="keteranganSpek" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. PENGUMPULAN REFERENSI HARGA (DINAMIS + AUTO KALKULASI) -->
+      <div class="purple-card border rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-200 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="purple-badge-num w-7 h-7 rounded-lg text-white text-xs font-bold flex items-center justify-center">3</span>
+            <div>
+              <h2 class="font-bold text-purple-950 text-sm sm:text-base">Pengumpulan Referensi Harga</h2>
+              <p class="text-[11px] text-purple-700">Total harga otomatis dikalikan (Jumlah × Harga Terbaik)</p>
+            </div>
+          </div>
+          <button type="button" onclick="addPriceRow()"
+            class="purple-btn-primary px-3 py-1.5 rounded-xl text-xs font-bold text-white shadow-sm flex items-center gap-1.5 transition">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Tambah Baris</span>
+          </button>
+        </div>
+
+        <!-- Container Kartu Input Baris Harga -->
+        <div id="price-rows-container" class="space-y-3">
+          <!-- Diisi via JavaScript -->
+        </div>
+
+        <!-- Ringkasan Total Keseluruhan di Panel Form -->
+        <div class="purple-header text-white rounded-xl p-3.5 flex items-center justify-between shadow-md">
+          <div>
+            <span class="text-xs text-purple-200 block">Estimasi Total Keseluruhan Negosiasi</span>
+            <span id="summary-total-items" class="text-[11px] text-purple-300">Total: 552 Porsi</span>
+          </div>
+          <div id="summary-grand-total" class="text-base sm:text-lg font-extrabold tracking-tight text-amber-300">
+            Rp. 12.420.000
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. BAGIAN B & C: PRIORITAS TKDN & USAHA KECIL -->
+      <div class="purple-card border rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center gap-2.5 border-b border-purple-200 pb-3">
+          <span class="purple-badge-num w-7 h-7 rounded-lg text-white text-xs font-bold flex items-center justify-center">4</span>
+          <h2 class="font-bold text-purple-950 text-sm sm:text-base">B & C. Prioritas Produk & Penyedia</h2>
+        </div>
+
+        <div class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-purple-900 mb-1">B. Prioritas Penggunaan Produk Dalam Negeri</label>
+            <textarea rows="2" data-field="prioritasPdn" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-purple-900 mb-1">C. Prioritas Penggunaan Produk dari Penyedia Usaha Kecil</label>
+            <textarea rows="2" data-field="prioritasUmkm" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. PENGESAHAN & TANDA TANGAN -->
+      <div class="purple-card border rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center gap-2.5 border-b border-purple-200 pb-3">
+          <span class="purple-badge-num w-7 h-7 rounded-lg text-white text-xs font-bold flex items-center justify-center">5</span>
+          <h2 class="font-bold text-purple-950 text-sm sm:text-base">Pengesahan & Tanda Tangan</h2>
+        </div>
+
+        <div class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-purple-900 mb-1">Tempat & Tanggal Surat</label>
+            <input type="text" data-field="tempatTanggal" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-purple-900 mb-1">Jabatan Penandatangan</label>
+            <textarea rows="2" data-field="jabatan" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-purple-900 mb-1">Nama Lengkap Pejabat</label>
+            <input type="text" data-field="namaPejabat" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm font-semibold focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-purple-900 mb-1">Pangkat / Golongan</label>
+              <input type="text" data-field="pangkat" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-purple-900 mb-1">NIP</label>
+              <input type="text" data-field="nip" class="form-input w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm font-mono focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition" />
+            </div>
+          </div>
+
+          <!-- Pengaturan Tanda Tangan Elektronik (TTE / QR Code) -->
+          <div class="bg-white/90 border border-purple-200 rounded-xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="qr-code" class="w-4 h-4 text-purple-700"></i>
+                <div>
+                  <span class="block text-xs font-bold text-purple-950">Tanda Tangan Elektronik (QR Code)</span>
+                  <span class="block text-[10px] text-purple-700">Tampilkan QR TTE di blok tanda tangan</span>
+                </div>
+              </div>
+              <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="tte-enabled-toggle" onchange="toggleTteEnabled(this.checked)" class="sr-only peer" />
+                <div class="w-10 h-5 bg-purple-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-purple-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-purple-700 relative"></div>
+              </label>
+            </div>
+
+            <div id="tte-controls-box" class="space-y-2.5 pt-2 border-t border-purple-100">
+              <div>
+                <label class="block text-[11px] font-semibold text-purple-900 mb-1">Data / Tautan Verifikasi QR TTE</label>
+                <input type="text" id="tte-payload-input" oninput="updateTtePayload(this.value)"
+                  placeholder="Contoh: https://tte.baritokualakab.go.id/verifikasi/..."
+                  class="w-full rounded-lg border border-purple-200 bg-white px-2.5 py-1.5 text-xs font-mono focus:border-purple-600 outline-none" />
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="cursor-pointer px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-purple-100 hover:bg-purple-200 text-purple-950 border border-purple-300 flex items-center gap-1 transition">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>Upload QR / TTE</span>
+                  <input type="file" id="tte-upload-input" accept="image/png, image/jpeg, image/webp" class="hidden" onchange="handleTteUpload(event)" />
+                </label>
+
+                <button type="button" id="btn-reset-tte" onclick="resetCustomTte()"
+                  class="hidden px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition">
+                  Pakai QR Otomatis
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Aplikasi -->
+      <footer class="pt-2 pb-6 text-center text-xs text-purple-700 font-medium">
+        Sistem Otomatisasi Dokumen Pengadaan • <span class="font-bold text-purple-950">REEZZ 2026</span>
+      </footer>
+    </section>
+
+    <!-- PANEL KANAN: LIVE A4 DOCUMENT PREVIEW -->
+    <section id="panel-preview" class="purple-preview-bg print-container hidden lg:flex lg:col-span-7 xl:col-span-7 lg:h-[calc(100vh-68px)] lg:overflow-y-auto p-3 sm:p-5 lg:p-6 flex-col items-center">
+
+      <!-- Bar Info Preview & Kontrol Zoom Responsif -->
+      <div class="no-print w-full max-w-4xl mb-4 flex flex-wrap items-center justify-between gap-2 bg-white/95 backdrop-blur px-3.5 sm:px-4 py-2.5 rounded-xl border border-purple-200 text-xs text-purple-950 shadow-sm">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="font-semibold">Pratinjau Dokumen Resmi (2 Halaman A4)</span>
+        </div>
+
+        <!-- Kontrol Font, Ukuran Huruf & Zoom Otomatis -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <!-- Pilihan Jenis Font Dokumen -->
+          <div class="flex items-center gap-1 bg-purple-50 border border-purple-200 rounded-lg px-2 py-1">
+            <i data-lucide="type" class="w-3.5 h-3.5 text-purple-700"></i>
+            <select id="doc-font-select" onchange="updateDocTypography('font', this.value)"
+              class="bg-transparent text-xs font-semibold text-purple-950 outline-none cursor-pointer">
+              <option value="calibri">Calibri</option>
+              <option value="arial">Arial</option>
+              <option value="times">Times New Roman</option>
+              <option value="inter">Inter</option>
+            </select>
+          </div>
+
+          <!-- Kontrol Ukuran Font Dokumen -->
+          <div class="flex items-center gap-1 bg-purple-50 border border-purple-200 rounded-lg px-1.5 py-0.5">
+            <button type="button" onclick="stepDocFontSize(-0.5)" title="Perkecil ukuran font dokumen"
+              class="w-6 h-6 rounded-md hover:bg-purple-200 text-purple-900 font-bold flex items-center justify-center transition">
+              A-
+            </button>
+            <select id="doc-fontsize-select" onchange="updateDocTypography('size', this.value)"
+              class="bg-transparent text-xs font-bold text-purple-950 outline-none cursor-pointer px-0.5">
+              <option value="9.5pt">9.5pt</option>
+              <option value="10pt">10pt</option>
+              <option value="10.5pt">10.5pt</option>
+              <option value="11pt">11pt</option>
+              <option value="11.5pt">11.5pt</option>
+              <option value="12pt">12pt</option>
+            </select>
+            <button type="button" onclick="stepDocFontSize(0.5)" title="Perbesar ukuran font dokumen"
+              class="w-6 h-6 rounded-md hover:bg-purple-200 text-purple-900 font-bold flex items-center justify-center transition">
+              A+
+            </button>
+          </div>
+
+          <span class="text-purple-300 hidden sm:inline">|</span>
+
+          <!-- Kontrol Skala Pratinjau -->
+          <div class="flex items-center gap-1">
+            <span class="text-brand-700 font-medium mr-0.5 hidden md:inline">Skala:</span>
+            <button type="button" data-zoom="auto" onclick="setZoomMode('auto')" class="zoom-btn px-2.5 py-1 rounded-lg font-bold bg-brand-700 text-white transition">
+              Auto Fit
+            </button>
+            <button type="button" data-zoom="0.75" onclick="setZoomMode('0.75')" class="zoom-btn px-2 py-1 rounded-lg font-semibold bg-brand-100 text-brand-800 hover:bg-brand-200 transition">
+              75%
+            </button>
+            <button type="button" data-zoom="0.9" onclick="setZoomMode('0.9')" class="zoom-btn px-2 py-1 rounded-lg font-semibold bg-brand-100 text-brand-800 hover:bg-brand-200 transition">
+              90%
+            </button>
+            <button type="button" data-zoom="1" onclick="setZoomMode('1')" class="zoom-btn px-2 py-1 rounded-lg font-semibold bg-brand-100 text-brand-800 hover:bg-brand-200 transition">
+              100%
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Outer Wrapper untuk Mengatur Tinggi & Lebar Sesuai Skala Zoom -->
+      <div id="preview-scale-outer" class="preview-scale-outer w-full flex justify-center overflow-x-auto pb-8">
+        <!-- DOKUMEN 2 HALAMAN A4 YANG AKAN DI-EXPORT KE PDF -->
+        <div id="document-a4" class="preview-scale-stage preview-highlight-active gap-7">
+
+          <!-- =============================================================== -->
+          <!-- HALAMAN 1: KOP SURAT, IDENTITAS PAKET & A. SPESIFIKASI TEKNIS   -->
+          <!-- =============================================================== -->
+          <div class="a4-sheet page-break-after">
+            <!-- KOP SURAT PEMERINTAH KABUPATEN BARITO KUALA -->
+            <div class="flex items-center gap-3 pb-1">
+              <!-- Wadah Logo Selidah (SVG Akurat / Custom Upload) -->
+              <div id="kop-logo-container" class="w-[74px] shrink-0 flex flex-col items-center justify-center">
+                <!-- Logo Selidah Kabupaten Barito Kuala Detail -->
+                <svg viewBox="0 0 160 185" class="w-[70px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#0284c7" />
+                      <stop offset="100%" stop-color="#bae6fd" />
+                    </linearGradient>
+                    <linearGradient id="shieldGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#15803d" />
+                      <stop offset="100%" stop-color="#14532d" />
+                    </linearGradient>
+                    <path id="topArcText" d="M 28,44 Q 80,26 132,44" fill="none" />
+                  </defs>
+
+                  <!-- Bingkai Luar Perisai Bersudut Lima (Emas / Kuning) -->
+                  <path d="M16,24 L80,8 L144,24 L138,104 C134,136 80,162 80,162 C80,162 26,136 22,104 Z"
+                        fill="#facc15" stroke="#000000" stroke-width="3.5" stroke-linejoin="round" />
+
+                  <!-- Isi Perisai Hijau Tua -->
+                  <path d="M22,29 L80,14 L138,29 L132,101 C128,130 80,154 80,154 C80,154 32,130 28,101 Z"
+                        fill="url(#shieldGreen)" stroke="#000000" stroke-width="1.8" />
+
+                  <!-- Tulisan Melengkung BARITO KUALA di Bagian Atas Perisai -->
+                  <text font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#fef08a" stroke="#000000" stroke-width="0.4" letter-spacing="0.8">
+                    <textPath href="#topArcText" startOffset="50%" text-anchor="middle">BARITO KUALA</textPath>
+                  </text>
+
+                  <!-- Lingkaran / Panel Tengah Pemandangan Alam Barito -->
+                  <clipPath id="innerSceneClip">
+                    <path d="M32,46 L128,46 L124,98 C120,121 80,142 80,142 C80,142 40,121 36,98 Z" />
+                  </clipPath>
+
+                  <g clip-path="url(#innerSceneClip)">
+                    <!-- Langit Biru Cerah -->
+                    <rect x="28" y="42" width="104" height="55" fill="url(#skyGrad)" />
+                    <!-- Bintang Emas di Tengah Langit -->
+                    <polygon points="80,49 82.5,56 90,56 84,60.5 86.5,67.5 80,63 73.5,67.5 76,60.5 70,56 77.5,56"
+                             fill="#fde047" stroke="#000000" stroke-width="0.8" />
+
+                    <!-- Siluet Gunung & Pepohonan -->
+                    <polygon points="30,84 56,64 82,84" fill="#166534" />
+                    <polygon points="72,84 102,62 132,84" fill="#15803d" />
+
+                    <!-- Hamparan Sawah Hijau & Kuning Keemasan -->
+                    <rect x="28" y="82" width="104" height="62" fill="#22c55e" />
+                    <path d="M28,86 L68,86 L56,112 L28,112 Z" fill="#eab308" />
+                    <path d="M92,86 L132,86 L132,112 L104,112 Z" fill="#eab308" />
+
+                    <!-- Jembatan Gantung Barito / Rumpiang Melintang -->
+                    <line x1="30" y1="81" x2="130" y2="81" stroke="#dc2626" stroke-width="2.5" />
+                    <line x1="56" y1="68" x2="56" y2="83" stroke="#ffffff" stroke-width="2" />
+                    <line x1="104" y1="68" x2="104" y2="83" stroke="#ffffff" stroke-width="2" />
+                    <path d="M32,81 Q56,68 80,81 Q104,68 128,81" fill="none" stroke="#ffffff" stroke-width="1.2" />
+
+                    <!-- Aliran Sungai Barito Berkelok Biru -->
+                    <path d="M72,83 C62,96 96,104 68,120 C56,127 74,138 80,144 L94,144 C86,136 72,128 86,119 C112,103 78,95 88,83 Z"
+                          fill="#0284c7" stroke="#ffffff" stroke-width="1" />
+                  </g>
+
+                  <!-- Bingkai Garis Putih Bagian Dalam -->
+                  <path d="M32,46 L128,46 L124,98 C120,121 80,142 80,142 C80,142 40,121 36,98 Z"
+                        fill="none" stroke="#fef08a" stroke-width="1.5" />
+
+                  <!-- Untaian Padi (Kiri - Kuning Emas) -->
+                  <g fill="#facc15" stroke="#000000" stroke-width="0.7">
+                    <path d="M44,126 C28,112 24,86 34,62" fill="none" stroke="#facc15" stroke-width="2.2" />
+                    <ellipse cx="30" cy="70" rx="3" ry="5.5" transform="rotate(-25 30 70)" />
+                    <ellipse cx="28" cy="82" rx="3" ry="5.5" transform="rotate(-15 28 82)" />
+                    <ellipse cx="29" cy="94" rx="3" ry="5.5" transform="rotate(5 29 94)" />
+                    <ellipse cx="33" cy="106" rx="3" ry="5.5" transform="rotate(20 33 106)" />
+                    <ellipse cx="39" cy="117" rx="3" ry="5.5" transform="rotate(35 39 117)" />
+                  </g>
+
+                  <!-- Untaian Kapas (Kanan - Putih & Kelopak Hijau) -->
+                  <g>
+                    <path d="M116,126 C132,112 136,86 126,62" fill="none" stroke="#86efac" stroke-width="2.2" />
+                    <circle cx="130" cy="70" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="0.8" />
+                    <circle cx="132" cy="82" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="0.8" />
+                    <circle cx="131" cy="94" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="0.8" />
+                    <circle cx="127" cy="106" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="0.8" />
+                    <circle cx="121" cy="117" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="0.8" />
+                  </g>
+
+                  <!-- Bunga Teratai (Selidah) Mekar di Tengah Bawah -->
+                  <g transform="translate(80, 128)">
+                    <!-- Daun Teratai -->
+                    <ellipse cx="0" cy="7" rx="22" ry="5" fill="#16a34a" stroke="#000000" stroke-width="1" />
+                    <!-- Kelopak Teratai Merah Muda & Putih -->
+                    <path d="M-16,4 C-14,-6 -6,-8 0,4 Z" fill="#f472b6" stroke="#000000" stroke-width="0.8" />
+                    <path d="M16,4 C14,-6 6,-8 0,4 Z" fill="#f472b6" stroke="#000000" stroke-width="0.8" />
+                    <path d="M-10,4 C-8,-9 -2,-11 0,4 Z" fill="#fbcfe8" stroke="#000000" stroke-width="0.8" />
+                    <path d="M10,4 C8,-9 2,-11 0,4 Z" fill="#fbcfe8" stroke="#000000" stroke-width="0.8" />
+                    <path d="M-4,4 C-4,-11 4,-11 4,4 Z" fill="#ffffff" stroke="#000000" stroke-width="0.8" />
+                    <circle cx="0" cy="1" r="2.2" fill="#facc15" />
+                  </g>
+
+                  <!-- Pita Putih Melengkung di Bagian Bawah Bertuliskan SELIDAH -->
+                  <path d="M24,148 Q80,164 136,148 L131,168 Q80,182 29,168 Z"
+                        fill="#ffffff" stroke="#000000" stroke-width="2" stroke-linejoin="round" />
+                  <text x="80" y="167" font-family="Arial, sans-serif" font-size="13" font-weight="bold"
+                        text-anchor="middle" fill="#0f172a" letter-spacing="1.8">SELIDAH</text>
+                </svg>
+              </div>
+
+              <!-- Teks Kop Surat Resmi -->
+              <div class="flex-1 text-center leading-tight pr-4">
+                <div class="text-[14pt] font-bold tracking-wide uppercase">PEMERINTAH KABUPATEN BARITO KUALA</div>
+                <div class="text-[16pt] font-extrabold tracking-wider uppercase mt-0.5">SEKRETARIAT DAERAH</div>
+                <div class="text-[10pt] mt-0.5">Jalan Pangeran Antasari No.1 Marabahan 70511 Kalimantan Selatan</div>
+                <div class="text-[10pt]">Telp. (0511) 4799041 Fax. (0511) 4799039.</div>
+              </div>
+            </div>
+
+            <!-- Garis Ganda Kop Surat -->
+            <div class="kop-divider"></div>
+
+            <!-- JUDUL DOKUMEN (TEPAT DI BAWAH KOP SURAT) -->
+            <div class="text-center font-bold text-[11.5pt] underline uppercase tracking-wide mt-2 mb-3.5">
+              DOKUMEN PERSIAPAN PENGADAAN MELALUI <span class="italic">E-PURCHASING</span>
+            </div>
+
+            <!-- TABEL INFORMASI PAKET & KEGIATAN (BERBINGKAI GARIS PENUH) -->
+            <table class="doc-table mb-4" style="font-size: 10.5pt;">
+              <tr>
+                <td style="width: 185px; padding: 6px 11px;">Program</td>
+                <td style="width: 22px; padding: 6px 6px; text-align: center;">:</td>
+                <td style="padding: 6px 11px;"><span id="doc-program" class="editable-highlight"></span></td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 11px;">Kegiatan</td>
+                <td style="padding: 6px 6px; text-align: center;">:</td>
+                <td style="padding: 6px 11px;"><span id="doc-kegiatan" class="editable-highlight"></span></td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 11px;">Kode RUP</td>
+                <td style="padding: 6px 6px; text-align: center;">:</td>
+                <td style="padding: 6px 11px; font-weight: bold;"><span id="doc-kodeRup" class="editable-highlight"></span></td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 11px;">Nama Paket Pengadaan</td>
+                <td style="padding: 6px 6px; text-align: center;">:</td>
+                <td style="padding: 6px 11px;"><span id="doc-namaPaket" class="editable-highlight"></span></td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 11px;">Perihal/Uraian Pengadaan</td>
+                <td style="padding: 6px 6px; text-align: center;">:</td>
+                <td style="padding: 6px 11px;"><span id="doc-perihal" class="editable-highlight"></span></td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 11px;">Lokasi</td>
+                <td style="padding: 6px 6px; text-align: center;">:</td>
+                <td style="padding: 6px 11px;"><span id="doc-lokasi" class="editable-highlight"></span></td>
+              </tr>
+            </table>
+
+            <!-- BAGIAN A: SPESIFIKASI TEKNIS -->
+            <div class="font-bold text-[11pt] mb-1.5">A. SPESIFIKASI TEKNIS</div>
+            <table class="doc-table mb-2">
+              <thead>
+                <tr>
+                  <th style="width: 34px;">No.</th>
+                  <th style="width: 135px;">Elemen Spesifikasi</th>
+                  <th style="width: 240px;">Uraian Spesifikasi</th>
+                  <th>Keterangan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-center">1</td>
+                  <td>Mutu / Kualitas</td>
+                  <td><span id="doc-mutu" class="editable-highlight"></span></td>
+                  <!-- Kolom Keterangan di-merge 5 baris persis seperti PDF asli -->
+                  <td rowspan="5" class="text-justify leading-snug">
+                    <div id="doc-keteranganSpek" class="editable-highlight whitespace-pre-line"></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="text-center">2</td>
+                  <td>Jumlah / Kuantitas</td>
+                  <td><span id="doc-kuantitas" class="editable-highlight"></span></td>
+                </tr>
+                <tr>
+                  <td class="text-center">3</td>
+                  <td>Tempat</td>
+                  <td><span id="doc-tempat" class="editable-highlight"></span></td>
+                </tr>
+                <tr>
+                  <td class="text-center">4</td>
+                  <td>Waktu Pelaksanaan</td>
+                  <td><span id="doc-waktu" class="editable-highlight"></span></td>
+                </tr>
+                <tr>
+                  <td class="text-center">5</td>
+                  <td>Tingkat Layanan</td>
+                  <td class="leading-snug">
+                    <div id="doc-tingkatLayanan" class="editable-highlight whitespace-pre-line"></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Indikator Halaman 1 (Hanya Tampil di Pratinjau Web, Hilang saat Print/PDF) -->
+            <div class="no-print mt-auto pt-3 text-right text-[9pt] font-sans text-slate-400">
+              Halaman 1 dari 2 • Kop Surat & Spesifikasi Teknis
+            </div>
+          </div>
+
+          <!-- =============================================================== -->
+          <!-- HALAMAN 2: PRIORITAS PDN/UMKM, REFERENSI HARGA & TANDA TANGAN   -->
+          <!-- =============================================================== -->
+          <div class="a4-sheet">
+            <!-- BAGIAN B: PRIORITAS PDN -->
+            <div class="no-break mb-3.5">
+              <div class="font-bold text-[11pt] mb-1">B. PRIORITAS PENGGUNAAN PRODUK DALAM NEGERI</div>
+              <div class="pl-4 text-[10.5pt]">
+                <span id="doc-prioritasPdn" class="editable-highlight"></span>
+              </div>
+            </div>
+
+            <!-- BAGIAN C: PRIORITAS USAHA KECIL -->
+            <div class="no-break mb-5">
+              <div class="font-bold text-[11pt] mb-1">C. PRIORITAS PENGGUNAAN PRODUK DARI PENYEDIA DENGAN KUALIFIKASI USAHA KECIL</div>
+              <div class="pl-4 text-[10.5pt]">
+                <span id="doc-prioritasUmkm" class="editable-highlight"></span>
+              </div>
+            </div>
+
+            <!-- TABEL PENGUMPULAN REFERENSI HARGA -->
+            <div class="mb-6">
+              <div class="font-bold text-[11pt] mb-1.5">PENGUMPULAN REFERENSI HARGA</div>
+              <table class="doc-table" style="font-size: 9.5pt;">
+                <thead>
+                  <tr>
+                    <th style="width: 34px; padding: 8px 7px;">No</th>
+                    <th style="width: 86px; padding: 8px 9px;">Nama Penyedia</th>
+                    <th style="width: 96px; padding: 8px 9px;">Nama Produk</th>
+                    <th style="width: 64px; padding: 8px 8px;">Jumlah Barang</th>
+                    <th style="width: 82px; padding: 8px 9px;">Harga Produk (di Ekatalog)</th>
+                    <th style="width: 82px; padding: 8px 9px;">Harga Terbaik (Negosiasi)</th>
+                    <th style="width: 88px; padding: 8px 9px;">Total</th>
+                    <th style="padding: 8px 10px;">Link Produk ekatalog</th>
+                  </tr>
+                </thead>
+                <tbody id="doc-price-tbody">
+                  <!-- Baris Referensi Harga Dirender Otomatis oleh JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- BLOK TANDA TANGAN PEJABAT -->
+            <div class="no-break flex justify-end mt-5">
+              <div class="w-[295px] text-[10.5pt] leading-snug">
+                <div><span id="doc-tempatTanggal" class="editable-highlight"></span></div>
+                <div class="mt-0.5 whitespace-pre-line"><span id="doc-jabatan" class="editable-highlight"></span></div>
+                <!-- Ruang Tanda Tangan / TTE QR Code -->
+                <div id="doc-tte-slot" class="my-1.5 min-h-[68px] flex items-center justify-start">
+                  <!-- Diisi otomatis via JavaScript saat TTE aktif -->
+                </div>
+                <div class="font-bold"><span id="doc-namaPejabat" class="editable-highlight"></span></div>
+                <div><span id="doc-pangkat" class="editable-highlight"></span></div>
+                <div>NIP. <span id="doc-nip" class="editable-highlight"></span></div>
+              </div>
+            </div>
+
+            <!-- Indikator Halaman 2 (Hanya Tampil di Pratinjau Web, Hilang saat Print/PDF) -->
+            <div class="no-print mt-auto pt-3 text-right text-[9pt] font-sans text-slate-400">
+              Halaman 2 dari 2 • Referensi Harga & Pengesahan
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Floating Quick Bar Khusus HP / Tablet (Mudah Digunakan Satu Tangan) -->
+  <div id="mobile-quick-bar" class="no-print lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-purple-200 px-3 py-2 flex items-center justify-between gap-2 shadow-2xl">
+    <button type="button" onclick="toggleMobileQuickTab()" class="flex-1 py-2 px-3 rounded-xl bg-purple-100 active:bg-purple-200 text-purple-950 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+      <i data-lucide="repeat" class="w-4 h-4 text-purple-700"></i>
+      <span id="mobile-quick-switch-label">Lihat Pratinjau A4</span>
+    </button>
+    <button type="button" onclick="autoGenerateKeteranganSmart()" title="Generate otomatis sesuai paket" class="py-2 px-3 rounded-xl bg-purple-50 border border-purple-200 active:bg-purple-100 text-purple-900 text-xs font-bold flex items-center justify-center gap-1 transition">
+      <i data-lucide="wand-2" class="w-4 h-4 text-purple-700"></i>
+      <span>Auto</span>
+    </button>
+    <button type="button" onclick="exportToPDF()" class="purple-btn-primary py-2 px-3.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
+      <i data-lucide="file-down" class="w-4 h-4"></i>
+      <span>PDF</span>
+    </button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA DEFAULT & PENYIMPANAN LOKAL (AUTO-SAVE)
+    // =========================================================================
+    const STORAGE_KEY = "batola_dpp_epurchasing_v2";
+
+    const DEFAULT_DATA = {
+      customLogoDataUrl: "",
+      tteEnabled: true,
+      tteCustomDataUrl: "",
+      ttePayload: "",
+      docFontKey: "calibri",
+      docFontSize: "11pt",
+      program: "PROGRAM PEREKONOMIAN DAN PEMBANGUNAN",
+      kegiatan: "Snack Penyuluhan/sosialisasi Snack Rapat Dinas SKPD Sekretariat Daerah Unit Kerja Pengadaan Barang dan Jasa",
+      kodeRup: "63265441",
+      namaPaket: "Belanja Makan dan Minum Rapat",
+      perihal: "Melakukan pengadaan jasa catering jamuan Penyuluhan/Sosialisasi Snack Penyuluhan/sosialisasi Snack Rapat Dinas SKPD Sekretariat Daerah Unit Kerja Pengadaan Barang dan Jasa",
+      lokasi: "Marabahan",
+      mutu: "Pengadaan Makan dan Minum Rapat",
+      kuantitas: "Pengadaan Makan dan Minum : 552 Porsi",
+      tempat: "Marabahan",
+      waktu: "Maret - Desember 2026",
+      tingkatLayanan: "1. Produk diantarkan ke lokasi sesuai Alamat pengiriman atau Lokasi kegiatan\n2. Apabila terdapat bagiannya yang rusak atau barang tidak sesuai spesifikasi, penyedia segera mengganti atau dianggap barang kurang dari pesanan;",
+      keteranganSpek: "Nasi minimal 100 gram, terdiri dari lauk hewani (ayam/ikan/daging sapi) minimal 1 potong, lauk nabati (tempe/tahu/perkedel), sayuran, sambal, dan buah (pisang/jeruk/semangka). Makanan disajikan dalam kemasan kotak yang bersih, higienis, dan layak konsumsi.\n\nSnack terdiri dari minimal 2 jenis kue/snack (kue basah atau kue kering seperti risoles, pastel, bolu, lemper, atau sejenisnya) dan 1 minuman (air mineral/kopi/teh). Disajikan dalam kemasan kotak atau plastik food grade yang bersih dan higienis.\n\nRincian item pengadaan meliputi:\n1. Nasi Kotak Paket (276 Porsi)\n2. Snack Paket I (276 Porsi)",
+      prioritasPdn: "Produk yang akan dibeli adalah barang/jasa proses TKDN dan merupakan Produk Dalam Negeri",
+      prioritasUmkm: "Penyedia yang digunakan adalah penyedia dengan kualifikasi usaha kecil.",
+      tempatTanggal: "Marabahan, 9 Maret 2026",
+      jabatan: "Plt. Kepala Bagian Pengadaan Barang Dan\nJasa Setda Kabupaten Barito Kuala",
+      namaPejabat: "Engelbertus Fajar Yudianto, ST",
+      pangkat: "Penata TK.I/IIId",
+      nip: "198207262010011014",
+      priceRows: [
+        {
+          id: 1,
+          penyedia: "B&M Project",
+          produk: "Nasi Kotak Paket",
+          jumlah: 276,
+          satuan: "Porsi",
+          hargaEkatalog: 32000,
+          hargaTerbaik: 30000,
+          link: "https://katalog.inaproc.id/arbandi/nasi-kotak-paket"
+        },
+        {
+          id: 2,
+          penyedia: "B&M Project",
+          produk: "Snack Paket I",
+          jumlah: 276,
+          satuan: "Porsi",
+          hargaEkatalog: 16000,
+          hargaTerbaik: 15000,
+          link: "https://katalog.inaproc.id/arbandi/snack-paket-i"
+        }
+      ]
+    };
+
+    function cloneDefaultData() {
+      if (typeof structuredClone === "function") {
+        return structuredClone(DEFAULT_DATA);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          const fallback = cloneDefaultData();
+          return {
+            ...fallback,
+            ...parsed,
+            priceRows: Array.isArray(parsed.priceRows) && parsed.priceRows.length > 0
+              ? parsed.priceRows
+              : fallback.priceRows
+          };
+        }
+      } catch (e) {
+        console.warn("Gagal membaca localStorage:", e);
+      }
+      return cloneDefaultData();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Gagal menyimpan ke localStorage:", e);
+      }
+    }
+
+    let appState = loadState();
+    let highlightEnabled = true;
+    let zoomMode = "auto";
+    let activeMobileTab = "form";
+    let defaultLogoSvgHtml = "";
+
+    function refreshIconsSafely() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+          window.lucide.createIcons();
+        }
+      } catch (e) {
+        // Abaikan jika ikon belum siap
+      }
+    }
+
+    // =========================================================================
+    // 2. UTILITAS FORMAT RUPIAH & ESCAPE HTML
+    // =========================================================================
+    function formatRupiah(amount, withSpaceAfterRp = true) {
+      const num = Math.round(Number(amount) || 0);
+      const formatted = Math.abs(num).toLocaleString("id-ID");
+      const prefix = withSpaceAfterRp ? "Rp. " : "Rp.";
+      return `${num < 0 ? "-" : ""}${prefix}${formatted}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // =========================================================================
+    // 3. KONTROL ZOOM PRATINJAU A4, FONT DOKUMEN & LOGO KOP SURAT
+    // =========================================================================
+    const FONT_STACKS = {
+      calibri: 'Calibri, Carlito, "Liberation Sans", Arial, sans-serif',
+      arial: 'Arial, "Liberation Sans", sans-serif',
+      times: '"Times New Roman", Times, Georgia, serif',
+      inter: 'Inter, Calibri, Arial, sans-serif'
+    };
+
+    function applyDocumentTypography() {
+      const fontKey = appState.docFontKey || "calibri";
+      const fontSize = appState.docFontSize || "11pt";
+      const stack = FONT_STACKS[fontKey] || FONT_STACKS.calibri;
+
+      document.documentElement.style.setProperty("--doc-font-family", stack);
+      document.documentElement.style.setProperty("--doc-font-size", fontSize);
+
+      document.querySelectorAll("#document-a4 .a4-sheet").forEach(sheet => {
+        sheet.style.fontFamily = stack;
+        sheet.style.fontSize = fontSize;
+      });
+
+      const fontSelect = document.getElementById("doc-font-select");
+      if (fontSelect) fontSelect.value = fontKey;
+
+      const sizeSelect = document.getElementById("doc-fontsize-select");
+      if (sizeSelect) {
+        const hasOption = Array.from(sizeSelect.options).some(opt => opt.value === fontSize);
+        if (!hasOption) {
+          const customOpt = document.createElement("option");
+          customOpt.value = fontSize;
+          customOpt.textContent = fontSize;
+          sizeSelect.appendChild(customOpt);
+        }
+        sizeSelect.value = fontSize;
+      }
+
+      applyPreviewScale();
+    }
+
+    function updateDocTypography(type, value) {
+      if (type === "font") {
+        appState.docFontKey = value;
+        saveState();
+        applyDocumentTypography();
+        showToast(`Jenis huruf dokumen diubah ke ${value.toUpperCase()}`);
+      } else if (type === "size") {
+        appState.docFontSize = value;
+        saveState();
+        applyDocumentTypography();
+        showToast(`Ukuran huruf dokumen diubah ke ${value}`);
+      }
+    }
+
+    function stepDocFontSize(deltaPt) {
+      const currentNum = parseFloat(String(appState.docFontSize || "11pt").replace("pt", "")) || 11;
+      const nextNum = Math.min(13, Math.max(9, Number((currentNum + deltaPt).toFixed(1))));
+      appState.docFontSize = `${nextNum}pt`;
+      saveState();
+      applyDocumentTypography();
+      showToast(`Ukuran huruf dokumen: ${appState.docFontSize}`);
+    }
+
+    function setZoomMode(mode) {
+      zoomMode = mode;
+      document.querySelectorAll(".zoom-btn").forEach(btn => {
+        if (btn.getAttribute("data-zoom") === mode) {
+          btn.className = "zoom-btn px-2.5 py-1 rounded-lg font-bold bg-brand-700 text-white transition";
+        } else {
+          btn.className = "zoom-btn px-2 py-1 rounded-lg font-semibold bg-brand-100 text-brand-800 hover:bg-brand-200 transition";
+        }
+      });
+      applyPreviewScale();
+    }
+
+    function applyPreviewScale() {
+      const panel = document.getElementById("panel-preview");
+      const outer = document.getElementById("preview-scale-outer");
+      const stage = document.getElementById("document-a4");
+      if (!panel || !outer || !stage) return;
+
+      const sheetWidthPx = 794; // Lebar standar kertas A4 210mm pada 96 DPI
+      let scale = 1;
+
+      if (zoomMode === "auto") {
+        const panelWidth = panel.clientWidth || window.innerWidth || 360;
+        const availableWidth = Math.max(panelWidth - 28, 240);
+        scale = Math.min(1, availableWidth / sheetWidthPx);
+      } else {
+        scale = parseFloat(zoomMode) || 1;
+      }
+
+      stage.style.transform = scale < 0.995 ? `scale(${scale.toFixed(4)})` : "none";
+
+      requestAnimationFrame(() => {
+        const unscaledHeight = stage.offsetHeight || 2270;
+        outer.style.height = scale < 0.995 ? `${Math.ceil(unscaledHeight * scale) + 24}px` : "auto";
+      });
+    }
+
+    function renderKopLogo() {
+      const container = document.getElementById("kop-logo-container");
+      const statusText = document.getElementById("logo-status-text");
+      const resetBtn = document.getElementById("btn-reset-logo");
+      if (!container) return;
+
+      if (appState.customLogoDataUrl) {
+        container.innerHTML = `<img src="${appState.customLogoDataUrl}" alt="Logo Kop Surat" class="w-[70px] h-auto max-h-[82px] object-contain" />`;
+        if (statusText) statusText.textContent = "Menggunakan Logo Upload Kustom";
+        if (resetBtn) resetBtn.classList.remove("hidden");
+      } else {
+        if (defaultLogoSvgHtml) {
+          container.innerHTML = defaultLogoSvgHtml;
+        }
+        if (statusText) statusText.textContent = "Menggunakan Vektor Resmi Logo Selidah";
+        if (resetBtn) resetBtn.classList.add("hidden");
+      }
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        appState.customLogoDataUrl = e.target.result;
+        saveState();
+        renderKopLogo();
+        showToast("Logo kustom berhasil dipasang ke Kop Surat!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCustomLogo() {
+      appState.customLogoDataUrl = "";
+      const fileInput = document.getElementById("logo-upload-input");
+      if (fileInput) fileInput.value = "";
+      saveState();
+      renderKopLogo();
+      showToast("Logo dikembalikan ke Vektor Selidah Barito Kuala.");
+    }
+
+    // =========================================================================
+    // 4. SINKRONISASI INPUT FORM <-> DOKUMEN PRATINJAU A4
+    // =========================================================================
+    function populateFormInputs() {
+      document.querySelectorAll(".form-input[data-field]").forEach(el => {
+        const field = el.getAttribute("data-field");
+        if (appState[field] !== undefined) {
+          el.value = appState[field];
+        }
+      });
+      renderKopLogo();
+      renderTteControlsAndPreview();
+    }
+
+    // =========================================================================
+    // TANDA TANGAN ELEKTRONIK (TTE / QR CODE GENERATOR & UPLOAD)
+    // =========================================================================
+    function generateDeterministicQrMatrix(seedText, size = 29) {
+      const matrix = Array.from({ length: size }, () => Array(size).fill(false));
+
+      const drawFinder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+            const inCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            matrix[rr][cc] = onBorder || inCenter;
+          }
+        }
+      };
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      for (let i = 8; i < size - 8; i++) {
+        matrix[6][i] = i % 2 === 0;
+        matrix[i][6] = i % 2 === 0;
+      }
+
+      let hash = 2166136261;
+      for (let i = 0; i < seedText.length; i++) {
+        hash ^= seedText.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      const centerMin = Math.floor(size / 2) - 3;
+      const centerMax = Math.floor(size / 2) + 3;
+      const safeSeed = seedText && seedText.length > 0 ? seedText : "TTE-BATOLA";
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inTopLeft = r < 8 && c < 8;
+          const inTopRight = r < 8 && c >= size - 8;
+          const inBottomLeft = r >= size - 8 && c < 8;
+          const inTiming = r === 6 || c === 6;
+          const inEmblem = r >= centerMin && r <= centerMax && c >= centerMin && c <= centerMax;
+
+          if (inTopLeft || inTopRight || inBottomLeft || inTiming || inEmblem) continue;
+
+          const charCode = safeSeed.charCodeAt((r * size + c) % safeSeed.length);
+          hash ^= (r * 73856093) ^ (c * 19349663) ^ charCode;
+          hash = Math.imul(hash, 1664525) + 1013904223;
+          matrix[r][c] = ((hash >>> 0) % 100) < 47;
+        }
+      }
+
+      return matrix;
+    }
+
+    function buildGeneratedQrSvg(payloadText) {
+      const size = 29;
+      const quiet = 1;
+      const totalCells = size + quiet * 2;
+      const matrix = generateDeterministicQrMatrix(payloadText, size);
+      let rects = "";
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (matrix[r][c]) {
+            rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1.03" height="1.03" fill="#0f172a" />`;
+          }
+        }
+      }
+
+      const mid = totalCells / 2;
+      return `
+        <svg viewBox="0 0 ${totalCells} ${totalCells}" class="w-[74px] h-[74px] bg-white" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="${totalCells}" height="${totalCells}" fill="#ffffff" />
+          ${rects}
+          <rect x="${mid - 3.3}" y="${mid - 3.3}" width="6.6" height="6.6" rx="0.8" fill="#ffffff" stroke="#0f172a" stroke-width="0.45" />
+          <polygon points="${mid},${mid - 2.3} ${mid + 2.1},${mid - 1.2} ${mid + 1.8},${mid + 1.4} ${mid},${mid + 2.5} ${mid - 1.8},${mid + 1.4} ${mid - 2.1},${mid - 1.2}" fill="#facc15" stroke="#15803d" stroke-width="0.45" />
+          <circle cx="${mid}" cy="${mid}" r="0.8" fill="#15803d" />
+        </svg>
+      `;
+    }
+
+    function toggleTteEnabled(isChecked) {
+      appState.tteEnabled = Boolean(isChecked);
+      saveState();
+      renderTteControlsAndPreview();
+      showToast(appState.tteEnabled ? "Tanda Tangan Elektronik (QR) diaktifkan." : "Tanda Tangan Elektronik disembunyikan.");
+    }
+
+    function updateTtePayload(val) {
+      appState.ttePayload = val;
+      saveState();
+      renderTteControlsAndPreview();
+    }
+
+    function handleTteUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        appState.tteCustomDataUrl = e.target.result;
+        appState.tteEnabled = true;
+        saveState();
+        renderTteControlsAndPreview();
+        showToast("Gambar QR / Tanda Tangan Elektronik berhasil dipasang!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCustomTte() {
+      appState.tteCustomDataUrl = "";
+      const input = document.getElementById("tte-upload-input");
+      if (input) input.value = "";
+      saveState();
+      renderTteControlsAndPreview();
+      showToast("Kembali menggunakan QR TTE otomatis.");
+    }
+
+    function renderTteControlsAndPreview() {
+      const toggleEl = document.getElementById("tte-enabled-toggle");
+      const boxEl = document.getElementById("tte-controls-box");
+      const payloadInput = document.getElementById("tte-payload-input");
+      const resetBtn = document.getElementById("btn-reset-tte");
+      const slotEl = document.getElementById("doc-tte-slot");
+
+      const defaultPayload = `TTE-BATOLA|RUP:${appState.kodeRup || "-"}|PEJABAT:${appState.namaPejabat || "-"}|NIP:${appState.nip || "-"}`;
+      const activePayload = (appState.ttePayload || "").trim() || defaultPayload;
+
+      if (toggleEl) toggleEl.checked = Boolean(appState.tteEnabled);
+      if (boxEl) {
+        boxEl.classList.toggle("opacity-50", !appState.tteEnabled);
+      }
+      if (payloadInput && document.activeElement !== payloadInput) {
+        payloadInput.value = appState.ttePayload || "";
+        payloadInput.placeholder = defaultPayload;
+      }
+      if (resetBtn) {
+        if (appState.tteCustomDataUrl) resetBtn.classList.remove("hidden");
+        else resetBtn.classList.add("hidden");
+      }
+
+      if (!slotEl) return;
+
+      if (!appState.tteEnabled) {
+        slotEl.innerHTML = `<div class="h-[58px] w-full"></div>`;
+      } else if (appState.tteCustomDataUrl) {
+        slotEl.innerHTML = `<img src="${appState.tteCustomDataUrl}" alt="QR Tanda Tangan Elektronik" class="w-[74px] h-[74px] object-contain" />`;
+      } else {
+        slotEl.innerHTML = `<div class="editable-highlight inline-block leading-none">${buildGeneratedQrSvg(activePayload)}</div>`;
+      }
+
+      applyPreviewScale();
+    }
+
+    function renderDocumentFields() {
+      const textFields = [
+        "program", "kegiatan", "kodeRup", "namaPaket", "perihal", "lokasi",
+        "mutu", "kuantitas", "tempat", "waktu", "tingkatLayanan", "keteranganSpek",
+        "prioritasPdn", "prioritasUmkm", "tempatTanggal", "jabatan",
+        "namaPejabat", "pangkat", "nip"
+      ];
+
+      textFields.forEach(field => {
+        const target = document.getElementById(`doc-${field}`);
+        if (target) {
+          target.textContent = appState[field] || "";
+        }
+      });
+
+      renderTteControlsAndPreview();
+      applyPreviewScale();
+    }
+
+    // =========================================================================
+    // 5. TABEL REFERENSI HARGA DINAMIS & AUTO-KALKULASI
+    // =========================================================================
+    function addPriceRow() {
+      const nextId = appState.priceRows.reduce((max, r) => Math.max(max, Number(r.id) || 0), 0) + 1;
+      const defaultPenyedia = appState.priceRows[0]?.penyedia || "Penyedia Katalog";
+      const defaultSatuan = appState.priceRows[0]?.satuan || "Unit";
+
+      appState.priceRows.push({
+        id: nextId,
+        penyedia: defaultPenyedia,
+        produk: `Item Pengadaan #${nextId}`,
+        jumlah: 1,
+        satuan: defaultSatuan,
+        hargaEkatalog: 0,
+        hargaTerbaik: 0,
+        link: "https://katalog.inaproc.id/"
+      });
+
+      saveState();
+      renderPriceRowsForm();
+      renderDocumentPriceTable();
+      syncRincianItemsInKeterangan();
+      showToast("Baris referensi harga baru ditambahkan.");
+    }
+
+    function removePriceRow(index) {
+      if (appState.priceRows.length <= 1) {
+        showToast("Minimal harus terdapat 1 baris referensi harga.");
+        return;
+      }
+      appState.priceRows.splice(index, 1);
+      saveState();
+      renderPriceRowsForm();
+      renderDocumentPriceTable();
+      syncRincianItemsInKeterangan();
+      showToast("Baris referensi harga dihapus.");
+    }
+
+    function updatePriceRowField(index, field, value) {
+      if (!appState.priceRows[index]) return;
+      if (field === "jumlah" || field === "hargaEkatalog" || field === "hargaTerbaik") {
+        appState.priceRows[index][field] = Math.max(0, Number(value) || 0);
+      } else {
+        appState.priceRows[index][field] = value;
+      }
+
+      saveState();
+
+      const row = appState.priceRows[index];
+      const rowTotal = (Number(row.jumlah) || 0) * (Number(row.hargaTerbaik) || 0);
+      const badgeEl = document.getElementById(`row-subtotal-${index}`);
+      if (badgeEl) {
+        badgeEl.textContent = formatRupiah(rowTotal);
+      }
+
+      renderDocumentPriceTable();
+
+      if (field === "produk" || field === "jumlah" || field === "satuan") {
+        syncRincianItemsInKeterangan();
+      }
+    }
+
+    function formatRincianItemList() {
+      return appState.priceRows
+        .filter(r => r.produk && r.produk.trim() !== "")
+        .map((r, idx) => `${idx + 1}. ${r.produk.trim()} (${(Number(r.jumlah) || 0).toLocaleString("id-ID")} ${(r.satuan || "Unit").trim()})`)
+        .join("\n");
+    }
+
+    function syncRincianItemsInKeterangan() {
+      const marker = "Rincian item pengadaan meliputi:";
+      const currentSpek = appState.keteranganSpek || "";
+
+      if (currentSpek.includes(marker)) {
+        const baseText = currentSpek.split(marker)[0].replace(/\n+$/, "");
+        const itemListText = formatRincianItemList();
+        const updatedSpek = itemListText
+          ? `${baseText}\n\n${marker}\n${itemListText}`
+          : baseText;
+
+        appState.keteranganSpek = updatedSpek;
+        const textarea = document.querySelector('.form-input[data-field="keteranganSpek"]');
+        if (textarea) textarea.value = updatedSpek;
+      }
+
+      const totalQty = appState.priceRows.reduce((acc, r) => acc + (Number(r.jumlah) || 0), 0);
+      const uniqueUnits = [...new Set(appState.priceRows.map(r => (r.satuan || "").trim()).filter(Boolean))];
+      const unitLabel = uniqueUnits.length === 1 ? uniqueUnits[0] : "Item";
+
+      const currentPrefix = (appState.kuantitas || "").includes(":")
+        ? appState.kuantitas.split(":")[0].trim()
+        : (appState.mutu || "Pengadaan Barang/Jasa");
+
+      const updatedKuantitas = `${currentPrefix} : ${totalQty.toLocaleString("id-ID")} ${unitLabel}`;
+      appState.kuantitas = updatedKuantitas;
+
+      const kuantitasInput = document.querySelector('.form-input[data-field="kuantitas"]');
+      if (kuantitasInput) kuantitasInput.value = updatedKuantitas;
+
+      saveState();
+      renderDocumentFields();
+    }
+
+    function renderPriceRowsForm() {
+      const container = document.getElementById("price-rows-container");
+      if (!container) return;
+
+      container.innerHTML = appState.priceRows.map((row, idx) => {
+        const subtotal = (Number(row.jumlah) || 0) * (Number(row.hargaTerbaik) || 0);
+        return `
+          <div class="bg-white border border-brand-200 rounded-xl p-3.5 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between border-b border-brand-100 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-md bg-brand-100 text-brand-800 text-[11px] font-bold flex items-center justify-center">${idx + 1}</span>
+                <span class="text-xs font-bold text-brand-950">Item Referensi #${idx + 1}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="row-subtotal-${idx}" class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  ${formatRupiah(subtotal)}
+                </span>
+                <button type="button" onclick="removePriceRow(${idx})" title="Hapus baris"
+                  class="p-1 text-rose-500 hover:bg-rose-50 rounded-lg transition">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-brand-800 mb-0.5">Nama Penyedia</label>
+                <input type="text" value="${escapeHtml(row.penyedia)}"
+                  oninput="updatePriceRowField(${idx}, 'penyedia', this.value)"
+                  class="w-full rounded-lg border border-brand-200 px-2.5 py-2 text-xs focus:border-brand-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-brand-800 mb-0.5">Nama Produk</label>
+                <input type="text" value="${escapeHtml(row.produk)}"
+                  oninput="updatePriceRowField(${idx}, 'produk', this.value)"
+                  class="w-full rounded-lg border border-brand-200 px-2.5 py-2 text-xs focus:border-brand-600 outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div>
+                <label class="block text-[11px] font-semibold text-brand-800 mb-0.5">Jumlah</label>
+                <input type="number" min="0" value="${Number(row.jumlah) || 0}"
+                  oninput="updatePriceRowField(${idx}, 'jumlah', this.value)"
+                  class="w-full rounded-lg border border-brand-200 px-2.5 py-2 text-xs font-mono focus:border-brand-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-brand-800 mb-0.5">Satuan</label>
+                <input type="text" value="${escapeHtml(row.satuan)}"
+                  oninput="updatePriceRowField(${idx}, 'satuan', this.value)"
+                  class="w-full rounded-lg border border-brand-200 px-2.5 py-2 text-xs focus:border-brand-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-brand-800 mb-0.5">Harga Ekatalog</label>
+                <input type="number" min="0" value="${Number(row.hargaEkatalog) || 0}"
+                  oninput="updatePriceRowField(${idx}, 'hargaEkatalog', this.value)"
+                  class="w-full rounded-lg border border-brand-200 px-2.5 py-2 text-xs font-mono focus:border-brand-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-brand-800 mb-0.5">Harga Terbaik</label>
+                <input type="number" min="0" value="${Number(row.hargaTerbaik) || 0}"
+                  oninput="updatePriceRowField(${idx}, 'hargaTerbaik', this.value)"
+                  class="w-full rounded-lg border border-brand-200 px-2.5 py-2 text-xs font-mono font-semibold text-brand-900 focus:border-brand-600 outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-brand-800 mb-0.5">Link Produk e-Katalog</label>
+              <input type="text" value="${escapeHtml(row.link)}"
+                oninput="updatePriceRowField(${idx}, 'link', this.value)"
+                class="w-full rounded-lg border border-brand-200 px-2.5 py-2 text-xs font-mono text-slate-600 focus:border-brand-600 outline-none" />
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      refreshIconsSafely();
+    }
+
+    function renderDocumentPriceTable() {
+      const tbody = document.getElementById("doc-price-tbody");
+      if (!tbody) return;
+
+      let grandTotal = 0;
+      let totalQty = 0;
+
+      tbody.innerHTML = appState.priceRows.map((row, idx) => {
+        const qty = Number(row.jumlah) || 0;
+        const hEkatalog = Number(row.hargaEkatalog) || 0;
+        const hTerbaik = Number(row.hargaTerbaik) || 0;
+        const rowTotal = qty * hTerbaik;
+
+        grandTotal += rowTotal;
+        totalQty += qty;
+
+        return `
+          <tr>
+            <td class="text-center"><span class="editable-highlight">${idx + 1}</span></td>
+            <td><span class="editable-highlight">${escapeHtml(row.penyedia)}</span></td>
+            <td><span class="editable-highlight">${escapeHtml(row.produk)}</span></td>
+            <td class="text-center"><span class="editable-highlight">${qty.toLocaleString("id-ID")}<br/>${escapeHtml(row.satuan)}</span></td>
+            <td class="text-right whitespace-nowrap"><span class="editable-highlight">${formatRupiah(hEkatalog, true)}</span></td>
+            <td class="text-right whitespace-nowrap"><span class="editable-highlight">${formatRupiah(hTerbaik, false)}</span></td>
+            <td class="text-right font-bold whitespace-nowrap"><span class="editable-highlight">${formatRupiah(rowTotal, true)}</span></td>
+            <td style="word-break: break-all; font-size: 8.5pt;"><span class="editable-highlight">${escapeHtml(row.link)}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      const totalItemsEl = document.getElementById("summary-total-items");
+      const grandTotalEl = document.getElementById("summary-grand-total");
+      const uniqueUnits = [...new Set(appState.priceRows.map(r => (r.satuan || "").trim()).filter(Boolean))];
+      const unitLabel = uniqueUnits.length === 1 ? uniqueUnits[0] : "Item";
+
+      if (totalItemsEl) {
+        totalItemsEl.textContent = `Total: ${totalQty.toLocaleString("id-ID")} ${unitLabel}`;
+      }
+      if (grandTotalEl) {
+        grandTotalEl.textContent = formatRupiah(grandTotal, true);
+      }
+
+      applyPreviewScale();
+    }
+
+    function syncKuantitasFromTable() {
+      const totalQty = appState.priceRows.reduce((acc, r) => acc + (Number(r.jumlah) || 0), 0);
+      const uniqueUnits = [...new Set(appState.priceRows.map(r => (r.satuan || "").trim()).filter(Boolean))];
+      const unitLabel = uniqueUnits.length === 1 ? uniqueUnits[0] : "Item";
+
+      const currentPrefix = (appState.kuantitas || "").includes(":")
+        ? appState.kuantitas.split(":")[0].trim()
+        : (appState.mutu || "Pengadaan Barang/Jasa");
+
+      const updatedKuantitas = `${currentPrefix} : ${totalQty.toLocaleString("id-ID")} ${unitLabel}`;
+      appState.kuantitas = updatedKuantitas;
+
+      const inputEl = document.querySelector('.form-input[data-field="kuantitas"]');
+      if (inputEl) inputEl.value = updatedKuantitas;
+
+      saveState();
+      renderDocumentFields();
+      showToast(`Kuantitas disinkronkan: ${totalQty.toLocaleString("id-ID")} ${unitLabel}`);
+    }
+
+    // =========================================================================
+    // SMART AUTO-GENERATOR KETERANGAN & JENIS SPESIFIKASI OTOMATIS
+    // =========================================================================
+    function detectProcurementCategory() {
+      const combinedText = [
+        appState.namaPaket,
+        appState.perihal,
+        appState.kegiatan,
+        ...appState.priceRows.map(r => r.produk)
+      ].join(" ").toLowerCase();
+
+      if (/(makan|minum|snack|nasi|catering|katering|kue|jamuan|konsumsi)/.test(combinedText)) {
+        return "mamin";
+      }
+      if (/(tinta|toner|cartridge|catridge|refill|isi ulang)/.test(combinedText)) {
+        return "tinta";
+      }
+      if (/(atk|alat tulis|kertas|pulpen|bolpoin|map|ordner|spidol|amplop|stapler|buku)/.test(combinedText)) {
+        return "atk";
+      }
+      if (/(laptop|komputer|pc|printer|scanner|monitor|elektronik|ups|harddisk|ssd|proyektor|jaringan)/.test(combinedText)) {
+        return "it";
+      }
+      if (/(cetak|percetakan|spanduk|baliho|banner|brosur|leaflet|fotokopi|penggandaan|jilid)/.test(combinedText)) {
+        return "cetak";
+      }
+      return "barang";
+    }
+
+    function buildSmartKeteranganByCategory(category) {
+      const itemListText = formatRincianItemList();
+
+      const rincianBlok = itemListText
+        ? `\n\nRincian item pengadaan meliputi:\n${itemListText}`
+        : "";
+
+      const templates = {
+        mamin: `Nasi minimal 100 gram, terdiri dari lauk hewani (ayam/ikan/daging sapi) minimal 1 potong, lauk nabati (tempe/tahu/perkedel), sayuran, sambal, dan buah (pisang/jeruk/semangka). Makanan disajikan dalam kemasan kotak yang bersih, higienis, dan layak konsumsi.\n\nSnack terdiri dari minimal 2 jenis kue/snack (kue basah atau kue kering seperti risoles, pastel, bolu, lemper, atau sejenisnya) dan 1 minuman (air mineral/kopi/teh). Disajikan dalam kemasan kotak atau plastik food grade yang bersih dan higienis.${rincianBlok}`,
+
+        atk: `Seluruh Alat Tulis Kantor (ATK) merupakan barang 100% baru, asli (original), tidak cacat produksi, dan sesuai dengan standar mutu yang berlaku. Kertas memiliki gramatur dan tingkat kecerahan sesuai spesifikasi standar perkantoran.\n\nPerlengkapan tulis dan administrasi dalam kondisi tersegel rapi, tidak kering/rusak, serta dikemas aman menggunakan dus/plastik pelindung agar terlindungi dari kelembapan dan kerusakan selama pengiriman.${rincianBlok}`,
+
+        tinta: `Tinta printer / toner / cartridge merupakan produk 100% baru, asli (original) sesuai merek dan tipe perangkat printer yang digunakan, bersegel resmi pabrikan (bukan barang rekondisi/isi ulang ilegal), serta tidak bocor atau kedaluwarsa.\n\nHasil cetak pekat, tajam, tidak merusak printhead maupun komponen printer, serta dikemas dalam kotak kemasan asli pabrik yang utuh dan terlindungi.${rincianBlok}`,
+
+        it: `Perangkat komputer/elektronik merupakan produk 100% baru (brand new), asli (original), bergaransi resmi distributor/pabrikan Indonesia, serta dilengkapi buku petunjuk penggunaan, kartu garansi, dan kelengkapan aksesoris standar pabrik.\n\nSeluruh perangkat harus dalam kondisi segel pabrik utuh, berfungsi normal saat dilakukan uji fungsi (commissioning), dan bebas dari cacat fisik maupun kerusakan sistem.${rincianBlok}`,
+
+        cetak: `Hasil cetakan memiliki resolusi tinggi, warna tajam dan merata, tidak luntur, serta menggunakan bahan kertas/vinil sesuai spesifikasi ketebalan yang dipersyaratkan. Pemotongan dan penjilidan dilakukan secara rapi dan presisi sesuai desain/naskah yang disetujui.\n\nBarang dikemas dengan rapi menggunakan pembungkus pelindung agar tidak terlipat, sobek, atau basah saat diserahkan ke lokasi tujuan.${rincianBlok}`,
+
+        barang: `Seluruh barang/peralatan yang diadakan merupakan produk 100% baru, asli (original), berkualitas baik, memenuhi Standar Nasional Indonesia (SNI) atau standar teknis yang dipersyaratkan, serta bebas dari cacat fisik maupun kerusakan fungsi.\n\nBarang dikemas dengan baik dan aman menggunakan kemasan standar pabrik/pelindung sehingga terjamin keutuhannya hingga diterima di lokasi tujuan.${rincianBlok}`
+      };
+
+      return templates[category] || templates.barang;
+    }
+
+    function applyKategoriPreset(category) {
+      const categoryConfig = {
+        mamin: {
+          label: "Makan & Minum",
+          defaultJenis: "Pengadaan Makan dan Minum",
+          defaultSatuan: "Porsi"
+        },
+        atk: {
+          label: "Alat Tulis Kantor (ATK)",
+          defaultJenis: "Pengadaan Alat Tulis Kantor (ATK)",
+          defaultSatuan: "Paket / Item"
+        },
+        tinta: {
+          label: "Tinta / Toner Printer",
+          defaultJenis: "Pengadaan Tinta / Toner Printer",
+          defaultSatuan: "Botol / Kotak"
+        },
+        it: {
+          label: "Perangkat Komputer / IT",
+          defaultJenis: "Pengadaan Perangkat Komputer / IT",
+          defaultSatuan: "Unit"
+        },
+        cetak: {
+          label: "Percetakan & Penggandaan",
+          defaultJenis: "Pengadaan Jasa Percetakan & Penggandaan",
+          defaultSatuan: "Lembar / Paket"
+        },
+        barang: {
+          label: "Barang / Peralatan Umum",
+          defaultJenis: "Pengadaan Barang dan Peralatan",
+          defaultSatuan: "Unit / Paket"
+        }
+      };
+
+      const cfg = categoryConfig[category] || categoryConfig.barang;
+      const generatedText = buildSmartKeteranganByCategory(category);
+      appState.keteranganSpek = generatedText;
+
+      const textarea = document.querySelector('.form-input[data-field="keteranganSpek"]');
+      if (textarea) textarea.value = generatedText;
+
+      const jenisMutu = (appState.namaPaket && !/makan dan minum/i.test(appState.namaPaket) && category !== "mamin")
+        ? appState.namaPaket.trim()
+        : cfg.defaultJenis;
+
+      appState.mutu = jenisMutu;
+      const mutuInput = document.querySelector('.form-input[data-field="mutu"]');
+      if (mutuInput) mutuInput.value = jenisMutu;
+
+      const totalQty = appState.priceRows.reduce((acc, r) => acc + (Number(r.jumlah) || 0), 0);
+      const uniqueUnits = [...new Set(appState.priceRows.map(r => (r.satuan || "").trim()).filter(Boolean))];
+      const unitLabel = uniqueUnits.length === 1 ? uniqueUnits[0] : cfg.defaultSatuan;
+      const newKuantitas = `${cfg.defaultJenis} : ${totalQty.toLocaleString("id-ID")} ${unitLabel}`;
+
+      appState.kuantitas = newKuantitas;
+      const kuantitasInput = document.querySelector('.form-input[data-field="kuantitas"]');
+      if (kuantitasInput) kuantitasInput.value = newKuantitas;
+
+      saveState();
+      renderDocumentFields();
+      showToast(`Jenis & keterangan otomatis diubah ke: ${cfg.label}`);
+    }
+
+    function autoGenerateKeteranganSmart() {
+      const detected = detectProcurementCategory();
+      applyKategoriPreset(detected);
+    }
+
+    function toggleHighlight() {
+      highlightEnabled = !highlightEnabled;
+      const docEl = document.getElementById("document-a4");
+      const statusEl = document.getElementById("highlight-status");
+      if (highlightEnabled) {
+        docEl.classList.add("preview-highlight-active");
+        statusEl.textContent = "ON";
+      } else {
+        docEl.classList.remove("preview-highlight-active");
+        statusEl.textContent = "OFF";
+      }
+    }
+
+    function switchMobileTab(tab) {
+      activeMobileTab = tab;
+      const panelForm = document.getElementById("panel-form");
+      const panelPreview = document.getElementById("panel-preview");
+      const btnForm = document.getElementById("tab-btn-form");
+      const btnPreview = document.getElementById("tab-btn-preview");
+      const quickLabel = document.getElementById("mobile-quick-switch-label");
+
+      if (tab === "form") {
+        panelForm.classList.remove("hidden");
+        panelPreview.classList.add("hidden");
+        panelPreview.classList.remove("flex");
+
+        btnForm.className = "py-2.5 px-2 flex items-center justify-center gap-2 bg-brand-700 text-white border-b-2 border-amber-300";
+        btnPreview.className = "py-2.5 px-2 flex items-center justify-center gap-2 text-brand-200 hover:text-white";
+        if (quickLabel) quickLabel.textContent = "Lihat Pratinjau A4";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        panelForm.classList.add("hidden");
+        panelPreview.classList.remove("hidden");
+        panelPreview.classList.add("flex");
+
+        btnPreview.className = "py-2.5 px-2 flex items-center justify-center gap-2 bg-brand-700 text-white border-b-2 border-amber-300";
+        btnForm.className = "py-2.5 px-2 flex items-center justify-center gap-2 text-brand-200 hover:text-white";
+        if (quickLabel) quickLabel.textContent = "Kembali ke Form";
+        requestAnimationFrame(() => {
+          applyPreviewScale();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    }
+
+    function toggleMobileQuickTab() {
+      switchMobileTab(activeMobileTab === "form" ? "preview" : "form");
+    }
+
+    // Modal Reset
+    function openResetModal() {
+      const modal = document.getElementById("reset-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById("reset-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function confirmResetDefault() {
+      appState = cloneDefaultData();
+      saveState();
+      populateFormInputs();
+      renderDocumentFields();
+      renderPriceRowsForm();
+      renderDocumentPriceTable();
+      closeResetModal();
+      showToast("Data berhasil dikembalikan ke default!");
+    }
+
+    // =========================================================================
+    // 6. EXPORT PDF LANGSUNG (SAMA PERSIS DENGAN PRATINJAU A4 & ANTI-TERPOTONG)
+    // =========================================================================
+    async function exportToPDF() {
+      const sheets = Array.from(document.querySelectorAll("#document-a4 .a4-sheet"));
+      const btn = document.getElementById("btn-export-pdf");
+      const originalBtnHtml = btn.innerHTML;
+
+      if (!sheets.length) return;
+
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Memproses PDF...</span>`;
+      refreshIconsSafely();
+
+      const safeFilename = (appState.namaPaket || "Dokumen_Persiapan_Pengadaan")
+        .replace(/[^a-zA-Z0-9\s-_]/g, "")
+        .trim()
+        .replace(/\s+/g, "_");
+
+      const stagingHost = document.createElement("div");
+      stagingHost.style.position = "fixed";
+      stagingHost.style.left = "-10000px";
+      stagingHost.style.top = "0";
+      stagingHost.style.width = "794px";
+      stagingHost.style.background = "#ffffff";
+      stagingHost.style.zIndex = "-9999";
+      document.body.appendChild(stagingHost);
+
+      try {
+        const canvasFn = window.html2canvas || null;
+        const jsPdfConstructor =
+          (window.jspdf && window.jspdf.jsPDF) ||
+          window.jsPDF ||
+          null;
+
+        if (typeof canvasFn !== "function") {
+          throw new Error("html2canvas tidak tersedia untuk merender halaman A4.");
+        }
+        if (typeof jsPdfConstructor !== "function") {
+          throw new Error("jsPDF tidak tersedia untuk membuat file PDF.");
+        }
+
+        const pageDataUrls = [];
+        for (let i = 0; i < sheets.length; i++) {
+          stagingHost.innerHTML = "";
+          const clonedSheet = sheets[i].cloneNode(true);
+
+          clonedSheet.querySelectorAll(".no-print").forEach(el => el.remove());
+          clonedSheet.querySelectorAll(".editable-highlight").forEach(el => {
+            el.style.backgroundColor = "transparent";
+          });
+
+          const activeFontStack = FONT_STACKS[appState.docFontKey || "calibri"] || FONT_STACKS.calibri;
+          const activeFontSize = appState.docFontSize || "11pt";
+          clonedSheet.style.width = "794px";
+          clonedSheet.style.height = "1123px";
+          clonedSheet.style.minHeight = "1123px";
+          clonedSheet.style.maxHeight = "1123px";
+          clonedSheet.style.fontFamily = activeFontStack;
+          clonedSheet.style.fontSize = activeFontSize;
+          clonedSheet.style.boxShadow = "none";
+          clonedSheet.style.margin = "0";
+          clonedSheet.style.transform = "none";
+
+          stagingHost.appendChild(clonedSheet);
+
+          await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 60)));
+
+          const canvas = await canvasFn(clonedSheet, {
+            scale: 2,
+            useCORS: true,
+            allowTaint: true,
+            logging: false,
+            backgroundColor: "#ffffff",
+            width: 794,
+            height: 1123,
+            windowWidth: 794,
+            windowHeight: 1123,
+            scrollX: 0,
+            scrollY: 0
+          });
+
+          pageDataUrls.push(canvas.toDataURL("image/jpeg", 0.98));
+        }
+
+        const pdf = new jsPdfConstructor({
+          unit: "mm",
+          format: "a4",
+          orientation: "portrait"
+        });
+
+        pageDataUrls.forEach((dataUrl, idx) => {
+          if (idx > 0) {
+            pdf.addPage("a4", "portrait");
+          }
+          pdf.addImage(dataUrl, "JPEG", 0, 0, 210, 297, undefined, "FAST");
+        });
+
+        pdf.save(`DPP_${safeFilename}.pdf`);
+
+        showToast(`Berhasil mengunduh DPP_${safeFilename}.pdf (2 Halaman A4 Utuh)`);
+      } catch (err) {
+        console.error("Export PDF Error:", err);
+        showToast("Gagal membuat PDF: " + (err?.message || "periksa koneksi pustaka PDF."));
+      } finally {
+        if (stagingHost.parentNode) {
+          stagingHost.parentNode.removeChild(stagingHost);
+        }
+        btn.disabled = false;
+        btn.innerHTML = originalBtnHtml;
+        refreshIconsSafely();
+      }
+    }
+
+    // Toast Helper
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const msgEl = document.getElementById("toast-message");
+      msgEl.textContent = message;
+      toast.classList.remove("translate-y-24", "opacity-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("translate-y-24", "opacity-0");
+      }, 3000);
+    }
+
+    // =========================================================================
+    // 7. INISIALISASI EVENT LISTENER & GESTUR RESPONSIF SAAT HALAMAN DIMUAT
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      const logoContainer = document.getElementById("kop-logo-container");
+      if (logoContainer) {
+        defaultLogoSvgHtml = logoContainer.innerHTML;
+      }
+
+      document.querySelectorAll(".form-input[data-field]").forEach(el => {
+        el.addEventListener("input", e => {
+          const field = e.target.getAttribute("data-field");
+          appState[field] = e.target.value;
+          saveState();
+          renderDocumentFields();
+        });
+      });
+
+      populateFormInputs();
+      applyDocumentTypography();
+      renderDocumentFields();
+      renderPriceRowsForm();
+      renderDocumentPriceTable();
+      refreshIconsSafely();
+
+      // Pantau perubahan ukuran panel pratinjau agar kertas A4 selalu Fit otomatis di HP/Laptop/PC
+      const previewPanel = document.getElementById("panel-preview");
+      if (previewPanel && typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(() => applyPreviewScale());
+        ro.observe(previewPanel);
+      }
+
+      // Dukungan swipe horizontal ringan di layar sentuh HP/Tablet untuk pindah Form <-> Pratinjau
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const workspaceEl = document.getElementById("workspace-main");
+      if (workspaceEl) {
+        workspaceEl.addEventListener("touchstart", e => {
+          if (window.innerWidth >= 1024) return;
+          const t = e.touches?.[0];
+          if (!t) return;
+          touchStartX = t.clientX;
+          touchStartY = t.clientY;
+        }, { passive: true });
+
+        workspaceEl.addEventListener("touchend", e => {
+          if (window.innerWidth >= 1024) return;
+          const t = e.changedTouches?.[0];
+          if (!t) return;
+          const dx = t.clientX - touchStartX;
+          const dy = t.clientY - touchStartY;
+          if (Math.abs(dx) > 95 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+            if (dx < 0 && activeMobileTab === "form") {
+              switchMobileTab("preview");
+            } else if (dx > 0 && activeMobileTab === "preview") {
+              switchMobileTab("form");
+            }
+          }
+        }, { passive: true });
+      }
+
+      window.addEventListener("resize", applyPreviewScale);
+      setTimeout(() => {
+        applyPreviewScale();
+        refreshIconsSafely();
+      }, 150);
+    });
+  </script>
+</body>
+</html>
